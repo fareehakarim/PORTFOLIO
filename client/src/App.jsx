@@ -325,7 +325,7 @@ function Projects() {
 }
 
 function Contact() {
-  const empty = { name: '', email: '', subject: '', message: '' }
+  const empty = { name: '', email: '', subject: '', message: '', website: '' }
   const [form, setForm] = useState(empty)
   const [status, setStatus] = useState({ type: '', text: '' })
   const [sending, setSending] = useState(false)
@@ -378,6 +378,8 @@ function Contact() {
           </div>
         </div>
         <form className="form reveal" onSubmit={submit}>
+          {/* Spam trap: hidden from people, filled in by bots */}
+          <input name="website" value={form.website} onChange={update} tabIndex={-1} autoComplete="off" aria-hidden="true" hidden />
           {field('name', 100)}
           {field('email', 200, 'email')}
           {field('subject', 150)}
