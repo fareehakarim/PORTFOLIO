@@ -309,8 +309,8 @@ function Contact() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...rest, message: `Subject: ${subject}\n\n${message}` }),
       })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.error || 'Something went wrong')
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error || 'Could not send your message. Please email me directly instead.')
       setStatus({ type: 'ok', text: "Message sent! I'll get back to you soon." })
       setForm(empty)
     } catch (err) {
