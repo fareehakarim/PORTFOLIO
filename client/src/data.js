@@ -2,15 +2,18 @@ export const profile = {
   name: 'Fariha Karim',
   roles: [
     'AI Engineer',
+    'Forward Deployed Engineer',
+    'AI Automation Expert',
     'Full-Stack Web Developer',
     'Agentic Systems Researcher',
     'Deep Learning Enthusiast',
   ],
   tagline:
-    'I build intelligent automation, autonomous multi-agent systems and modern web apps — from React interfaces to self-improving ML pipelines.',
+    'I build intelligent automations, autonomous multi-agent systems and modern web apps — from React interfaces to self-improving ML pipelines.',
   email: 'farihakarim200@gmail.com',
   linkedin: 'https://www.linkedin.com/in/fariha-karim019',
   upwork: 'https://www.upwork.com/freelancers/farihakarim019?mp_source=share',
+  github: 'https://github.com/fareehakarim',
   location: 'Hunza, Gilgit-Baltistan, Pakistan',
 }
 
@@ -29,6 +32,18 @@ export const stats = [
 ]
 
 export const experience = [
+  {
+    role: 'NAVTTC Instructor, Earning Money Through Freelancing',
+    company: 'Gilgit-Baltistan Overseas Trade Test & Training Center (GBOTTC)',
+    period: '15 Sep 2026 — 15 Dec 2026',
+    place: 'Aliabad, Hunza',
+    color: 'var(--c2)',
+    points: [
+      'Deliver practical training in freelancing, covering marketplaces such as Upwork and Fiverr.',
+      'Guide trainees in building profiles, portfolios and gigs, and in writing effective proposals.',
+      'Mentor trainees on client communication, pricing, project delivery and online payment methods.',
+    ],
+  },
   {
     role: 'AI Engineer',
     company: 'Uconnect Technologies',
@@ -66,16 +81,30 @@ export const experience = [
     ],
   },
   {
-    role: 'Web Developer',
+    role: 'Full Stack Developer',
     company: 'Pine Technologies',
     period: 'Feb 2023 — Jul 2024',
     place: 'Gilgit, Pakistan',
     color: 'var(--c2)',
     points: [
-      'Built responsive front-ends with React.js and Tailwind CSS.',
-      'Developed scalable back-end services with Node.js and Express.js.',
-      'Designed RESTful APIs, integrated databases and worked in agile teams.',
+      'Built and shipped full stack web applications using React.js, Next.js, Node.js and Express.js, from database design through deployment.',
+      'Designed secure RESTful APIs with authentication and role-based access, backed by MongoDB and PostgreSQL.',
+      'Developed responsive, reusable UI components with Tailwind CSS and integrated third-party services, working with teams in agile sprints.',
     ],
+  },
+]
+
+export const upworkProjects = [
+  {
+    title: 'AI & Vibe Coding Coach',
+    status: 'In progress',
+    period: '18 Nov 2026 — Present',
+    text: 'Coaching in AI and vibe coding to upskill the client and help build GTM (go-to-market).',
+  },
+  {
+    title: 'AI Course Curriculum Engineer',
+    status: 'Completed',
+    period: '20 Oct 2026 — 12 Nov 2026',
   },
 ]
 
@@ -107,12 +136,12 @@ export const skills = [
   {
     title: 'Web Development',
     icon: '💻',
-    items: ['React.js', 'Node.js', 'Express', 'RESTful APIs', 'MongoDB', 'Tailwind CSS', 'Git & GitHub', 'GitLab', 'Docker', 'Testing & QA'],
+    items: ['React.js', 'Next.js', 'JavaScript', 'HTML5', 'CSS3', 'Node.js', 'Express', 'RESTful APIs', 'Authentication & RBAC', 'MongoDB', 'PostgreSQL', 'Tailwind CSS', 'Responsive Design', 'API Integration', 'Git & GitHub', 'GitLab', 'Docker', 'Testing & QA'],
   },
   {
     title: 'AI & Automation',
     icon: '🧠',
-    items: ['Python', 'Machine Learning', 'Deep Learning', 'n8n Workflows', 'Automated Data Pipelines', 'Prompt Engineering', 'Data Analysis', 'Feature Engineering'],
+    items: ['Python', 'Machine Learning', 'Deep Learning', 'n8n Workflows', 'Automated Data Pipelines', 'Prompt Engineering', 'Data Analysis', 'Feature Engineering', 'Agentic AI', 'Multi-Agent Systems', 'AI Workflow Automation', 'Vibe Coding', 'XGBoost', 'CNN & LSTM', 'Data Preprocessing'],
   },
   {
     title: 'Collaboration',
@@ -125,7 +154,7 @@ export const education = [
   {
     degree: "Bachelor's in Software Engineering",
     school: 'Karakoram International University',
-    period: '2022 — Present',
+    period: '2022 — 2026',
     place: 'Gilgit, Pakistan',
   },
   {
