@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Background from './Background.jsx'
 import {
-  profile, interests, experience, research, skills, education, languages,
+  profile, interests, experience, upworkProjects, research, skills, education, languages,
 } from './data.js'
 
 const YEAR = new Date().getFullYear()
@@ -39,7 +39,7 @@ function Socials() {
     <div className="socials">
       <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Icon name="fa-brands fa-linkedin" /></a>
       <a href={profile.upwork} target="_blank" rel="noreferrer" aria-label="Upwork"><Icon name="fa-brands fa-upwork" /></a>
-      <a href={`mailto:${profile.email}`} aria-label="Email"><Icon name="fa-solid fa-at" /></a>
+      <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Icon name="fa-brands fa-github" /></a>
     </div>
   )
 }
@@ -90,7 +90,7 @@ function Hero() {
       <div className="hero-inner">
         <Avatar />
         <h1>{profile.name}</h1>
-        <p className="role">{profile.roles.slice(0, 2).join(' & ')}</p>
+        <p className="role">{profile.roles.slice(0, 3).join(' | ')}</p>
         <nav aria-label="Sections">
           {NAV.map((id) => <a key={id} href={`#${id}`}>{id}</a>)}
         </nav>
@@ -113,14 +113,20 @@ function About() {
           <p className="headline">From web development to agentic AI</p>
           <div className="prose">
             <p>
-              I'm a Software Engineering student at Karakoram International University and an AI Engineer
-              at Uconnect Technologies. My journey started with full-stack web development in React,
-              Node.js and Express, and grew into machine learning, deep learning for climate science,
-              and cybersecurity research.
+              With 3+ years of experience in software development, the journey began with full stack web
+              applications in React, Node.js and Express: building responsive interfaces, designing APIs
+              and connecting databases. That foundation has since grown into AI engineering, machine
+              learning, climate-focused deep learning and cybersecurity research.
             </p>
             <p>
-              Today I focus on agentic AI: systems of autonomous agents that build, monitor and improve
-              data and ML pipelines on their own.
+              As an AI Engineer, the goal is simple: understand a real problem, work closely with the
+              people facing it, and turn it into software that works. That means handling the whole path,
+              from idea and architecture to integration, deployment and improvement.
+            </p>
+            <p>
+              The focus today is agentic AI and automation: autonomous agents that build, monitor and
+              improve data and ML pipelines, so teams spend less time on repetitive work and more on
+              decisions that matter.
             </p>
           </div>
         </div>
@@ -219,6 +225,21 @@ const SKILL_ICONS = {
   'Prompt Engineering': 'fa-solid fa-terminal green',
   'Data Analysis': 'fa-solid fa-chart-pie rose',
   'Feature Engineering': 'fa-solid fa-sliders amber',
+  'Next.js': 'devicon-nextjs-plain',
+  JavaScript: 'devicon-javascript-plain colored',
+  HTML5: 'devicon-html5-plain colored',
+  CSS3: 'devicon-css3-plain colored',
+  'Authentication & RBAC': 'fa-solid fa-user-lock violet',
+  PostgreSQL: 'devicon-postgresql-plain colored',
+  'Responsive Design': 'fa-solid fa-mobile-screen rose',
+  'API Integration': 'fa-solid fa-plug amber',
+  'Agentic AI': 'fa-solid fa-robot green',
+  'Multi-Agent Systems': 'fa-solid fa-circle-nodes blue',
+  'AI Workflow Automation': 'fa-solid fa-gears amber',
+  'Vibe Coding': 'fa-solid fa-wand-magic-sparkles violet',
+  XGBoost: 'fa-solid fa-tree green',
+  'CNN & LSTM': 'fa-solid fa-layer-group rose',
+  'Data Preprocessing': 'fa-solid fa-filter blue',
   'Project Management': 'fa-solid fa-clipboard-list violet',
   Trello: 'devicon-trello-plain colored',
   'Remote Teamwork': 'fa-solid fa-people-group blue',
@@ -262,7 +283,21 @@ const Tags = ({ items }) => <div className="tags">{items.map((t) => <span key={t
 function Projects() {
   const [first, ...rest] = research
   return (
-    <Section id="projects" title="Projects" subtitle="Research in climate AI and cybersecurity">
+    <Section id="projects" title="Projects" subtitle="Upwork projects, and research in climate AI and cybersecurity">
+      <h3 className="projects-title reveal">Upwork projects</h3>
+      <div className="two-col group">
+        {upworkProjects.map((p, i) => (
+          <div key={p.title} className="reveal" style={delay(i)}>
+            <article className="card project">
+              <p className="meta"><b>{p.status}</b><span>{p.period}</span></p>
+              <h3>{p.title}</h3>
+              {p.text && <p>{p.text}</p>}
+              <a className="project-link" href={profile.upwork} target="_blank" rel="noreferrer"><Icon name="fa-brands fa-upwork" />View Upwork profile</a>
+            </article>
+          </div>
+        ))}
+      </div>
+      <h3 className="projects-title reveal">Research</h3>
       <div className="reveal">
         <article className="card flagship">
           <div className="ruled"><span className="badge">{first.tag}</span></div>
@@ -339,6 +374,7 @@ function Contact() {
             <span><Icon name="fa-solid fa-location-dot" />{profile.location}</span>
             <a href={profile.linkedin} target="_blank" rel="noreferrer"><Icon name="fa-brands fa-linkedin" />LinkedIn</a>
             <a href={profile.upwork} target="_blank" rel="noreferrer"><Icon name="fa-brands fa-upwork" />Upwork</a>
+            <a href={profile.github} target="_blank" rel="noreferrer"><Icon name="fa-brands fa-github" />GitHub</a>
           </div>
         </div>
         <form className="form reveal" onSubmit={submit}>
@@ -372,7 +408,7 @@ export default function App() {
       </main>
       <footer>
         <div className="wrap">
-          <span>© {YEAR} {profile.name}</span>
+          <p className="copyright"><Icon name="fa-regular fa-copyright" /><span>Copyright {YEAR} {profile.name}. All rights reserved.</span></p>
           <Socials />
         </div>
       </footer>
