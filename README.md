@@ -6,8 +6,6 @@ The personal website of **Fariha Karim**: AI engineer, full-stack web developer 
 
 **https://fariha-portfolio.pages.dev**
 
-![Fariha outdoors in the mountains](client/public/fariha.jpg)
-
 ## What's on the site
 
 - **About:** Fariha's path from web development to agentic AI
