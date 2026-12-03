@@ -337,12 +337,10 @@ function Contact() {
     setSending(true)
     setStatus({ type: '', text: '' })
     try {
-      // The server stores name, email and message, so the subject goes on top of the message.
-      const { subject, message, ...rest } = form
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...rest, message: `Subject: ${subject}\n\n${message}` }),
+        body: JSON.stringify(form),
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(data.error || 'Could not send your message. Please email me directly instead.')

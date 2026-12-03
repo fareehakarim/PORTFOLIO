@@ -50,6 +50,7 @@ app.get("/api/health", (req, res) => {
 app.post("/api/contact", async (req, res) => {
   const name = String(req.body?.name || "").trim();
   const email = String(req.body?.email || "").trim();
+  const subject = String(req.body?.subject || "").replace(/\p{Cc}/gu, " ").trim();
   const message = String(req.body?.message || "").trim();
 
   // Hidden field that only bots fill in: pretend it worked, send nothing
@@ -61,13 +62,13 @@ app.post("/api/contact", async (req, res) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return res.status(400).json({ error: "Please enter a valid email address." });
   }
-  if (name.length > 100 || email.length > 200 || message.length > 5000) {
+  if (name.length > 100 || email.length > 200 || subject.length > 150 || message.length > 5000) {
     return res.status(400).json({ error: "Message is too long." });
   }
 
   try {
     const messages = await readMessages();
-    messages.push({ name, email, message, receivedAt: new Date().toISOString() });
+    messages.push({ name, email, subject, message, receivedAt: new Date().toISOString() });
     await fs.mkdir(path.dirname(MESSAGES_FILE), { recursive: true });
     await fs.writeFile(MESSAGES_FILE, JSON.stringify(messages, null, 2));
     console.log(`New message from ${name}`);
@@ -86,9 +87,10 @@ app.post("/api/contact", async (req, res) => {
       from: { name: "Portfolio contact form", address: GMAIL_USER },
       to: CONTACT_TO,
       replyTo: { name, address: email },
-      subject: `Portfolio message from ${name}`,
+      subject: subject ? `Portfolio: ${subject}` : `Portfolio message from ${name}`,
       text: `Name: ${name}
 Email: ${email}
+Subject: ${subject}
 
 ${message}`,
     });
