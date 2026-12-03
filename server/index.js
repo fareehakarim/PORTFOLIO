@@ -52,6 +52,9 @@ app.post("/api/contact", async (req, res) => {
   const email = String(req.body?.email || "").trim();
   const message = String(req.body?.message || "").trim();
 
+  // Hidden field that only bots fill in: pretend it worked, send nothing
+  if (req.body?.website) return res.status(201).json({ ok: true });
+
   if (!name || !email || !message) {
     return res.status(400).json({ error: "Please fill in all fields." });
   }
