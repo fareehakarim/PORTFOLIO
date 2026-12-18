@@ -47,7 +47,7 @@ export const experience = [
   {
     role: 'AI Engineer',
     company: 'Uconnect Technologies',
-    period: 'Feb 2026 — Present',
+    period: 'Feb 2026 — Nov 2026',
     place: 'Gilgit, Pakistan',
     color: 'var(--c1)',
     points: [
@@ -105,6 +105,7 @@ export const upworkProjects = [
     title: 'AI Course Curriculum Engineer',
     status: 'Completed',
     period: '20 Oct 2026 — 12 Nov 2026',
+    text: 'AI (Claude) Automation Engineer',
   },
 ]
 
@@ -154,12 +155,14 @@ export const education = [
   {
     degree: "Bachelor's in Software Engineering",
     school: 'Karakoram International University',
+    url: 'https://www.kiu.edu.pk/',
     period: '2022 — 2026',
     place: 'Gilgit, Pakistan',
   },
   {
     degree: 'Matriculation & Intermediate',
     school: 'Sky Higher Secondary School & College',
+    url: 'https://www.facebook.com/skyhighersecondary/',
     period: '2018 — 2021',
     place: 'Aliabad, Hunza',
   },

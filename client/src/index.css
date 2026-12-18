@@ -60,16 +60,16 @@ h3 { font-size: 1.5rem; font-weight: 300; letter-spacing: -0.025em; line-height:
 .hero-inner > :nth-child(5) { animation-delay: 0.4s; }
 @keyframes rise { from { opacity: 0; transform: translateY(30px); } }
 
-.avatar { position: relative; width: 208px; height: 208px; perspective: 600px; margin-bottom: 40px; }
+.avatar { position: relative; width: clamp(208px, 60vw, 272px); aspect-ratio: 1; perspective: 600px; margin-bottom: 40px; }
 .avatar-glow { position: absolute; inset: -4px; border-radius: 50%; opacity: 0; transition: opacity 0.4s; animation: spin 3s linear infinite; background: conic-gradient(transparent, #64748b99 120deg, #0f172ae6 180deg, #64748b99 240deg, transparent); }
 @keyframes spin { to { transform: rotate(360deg); } }
 .avatar-card { position: relative; height: 100%; padding: 15px; border-radius: 50%; border: 1px solid #d9d5d0; background: #fff; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.12s linear, box-shadow 0.4s; }
 .avatar-photo { position: relative; height: 100%; border-radius: 50%; overflow: hidden; background: #dcdcdc; }
-.avatar-photo img { transform: scale(1.18); transform-origin: 46% 100%; transition: transform 0.4s; }
+.avatar-photo img { transition: transform 0.4s; }
 .avatar-photo::after { content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), #ffffff8c, transparent 45%); }
 .avatar:hover .avatar-glow, .avatar:hover .avatar-photo::after { opacity: 1; }
 .avatar:hover .avatar-card { box-shadow: 0 25px 50px -12px #0f172a40; }
-.avatar:hover img { transform: scale(1.24); }
+.avatar:hover img { transform: scale(1.06); }
 
 h1 { font-size: clamp(1.9rem, 6vw, 3.75rem); font-weight: 300; line-height: 1.1; letter-spacing: 0.2em; margin-right: -0.2em; text-transform: uppercase; margin-bottom: 16px; }
 .role { font-size: clamp(0.75rem, 1.6vw, 1rem); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #334155; margin-bottom: 40px; }
@@ -98,10 +98,10 @@ h1 { font-size: clamp(1.9rem, 6vw, 3.75rem); font-weight: 300; line-height: 1.1;
 /* ---------- about ---------- */
 .about-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
 .frame-wrap { position: relative; isolation: isolate; }
-.frame-wrap::before { content: ''; position: absolute; z-index: -1; inset: 16px 16px -16px -16px; border-radius: 24px; background: rgb(255 255 255 / 0.5); border: 1px solid rgb(255 255 255 / 0.8); }
-.frame { aspect-ratio: 4 / 5; padding: 10px; }
-.frame > div { position: relative; height: 100%; border-radius: 16px; overflow: hidden; animation: float 7s ease-in-out infinite; }
-.frame img { filter: contrast(105%); transition: transform 0.5s; }
+.frame-wrap::before { content: ''; position: absolute; z-index: -1; inset: 16px 16px -16px -16px; border-radius: 50%; background: rgb(255 255 255 / 0.5); border: 1px solid rgb(255 255 255 / 0.8); }
+.frame { aspect-ratio: 1; padding: 10px; border-radius: 50%; }
+.frame > div { position: relative; height: 100%; border-radius: 50%; overflow: hidden; animation: float 7s ease-in-out infinite; }
+.frame img { object-position: 50% 20%; filter: contrast(105%); transition: transform 0.5s; }
 .frame:hover img { transform: scale(1.05); }
 /* a band of light crosses the photo once when it appears */
 .frame > div::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, #ffffff73 50%, transparent 60%); transform: translateX(-150%); }
@@ -113,6 +113,8 @@ h1 { font-size: clamp(1.9rem, 6vw, 3.75rem); font-weight: 300; line-height: 1.1;
 .edu-list { max-width: 768px; margin-inline: auto; display: grid; gap: 24px; }
 .edu { display: flex; gap: 24px; padding: 40px; }
 .edu > div { flex: 1; }
+.edu .org a { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color 0.2s; }
+.edu .org a:hover, .edu .org a:focus-visible { text-decoration-color: currentColor; }
 .edu-icon { flex: none; width: 56px; height: 56px; border-radius: 16px; background: var(--ink); color: #fff; font-size: 1.25rem; display: grid; place-items: center; }
 .job { padding: 40px; }
 .bullets { margin-top: 20px; padding-left: 1.1em; list-style: disc; display: grid; gap: 8px; font: 0.9375rem/1.6 'Inter', sans-serif; color: #57534e; }
