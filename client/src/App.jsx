@@ -77,7 +77,7 @@ function Avatar() {
     <div className="avatar" ref={ref} onMouseMove={move} onMouseLeave={leave}>
       <div className="avatar-glow" />
       <div className="avatar-card">
-        <div className="avatar-photo"><img src="/fariha-cutout.png" alt={profile.name} width="500" height="500" /></div>
+        <div className="avatar-photo"><img src="/fariha-avatar.jpg" alt={profile.name} width="500" height="500" /></div>
       </div>
     </div>
   )
@@ -106,7 +106,7 @@ function About() {
     <section id="about" className="alt">
       <div className="wrap about-grid">
         <div className="frame-wrap reveal from-left">
-          <div className="frame card"><div><img src="/fariha.jpg" alt={`${profile.name} outdoors in the mountains`} width="960" height="1152" /></div></div>
+          <div className="frame card"><div><img src="/fariha.jpg" alt={`${profile.name} outdoors in the mountains`} width="960" height="1280" /></div></div>
         </div>
         <div className="reveal from-right">
           <h2>About</h2>
@@ -153,7 +153,7 @@ const delay = (i) => ({ '--delay': `${i * 0.1}s` })
 
 function Education() {
   const items = education.map((e) => (
-    { icon: 'fa-solid fa-graduation-cap', title: e.degree, place: e.school, label: e.place, date: e.period }
+    { icon: 'fa-solid fa-graduation-cap', title: e.degree, place: e.school, url: e.url, label: e.place, date: e.period }
   ))
   return (
     <Section id="education" title="Education" subtitle="Degrees and languages">
@@ -165,7 +165,7 @@ function Education() {
               <div>
                 <div className="meta"><b>{e.label}</b><span>{e.date}</span></div>
                 <h3>{e.title}</h3>
-                <p className="org"><Icon name="fa-regular fa-building" />{e.place}</p>
+                <p className="org"><Icon name="fa-regular fa-building" /><a href={e.url} target="_blank" rel="noreferrer">{e.place}</a></p>
               </div>
             </article>
           </div>
